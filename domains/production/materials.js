@@ -3,7 +3,6 @@ import { requirePermission } from "@/lib/permissions/require-permission";
 import { jsonOk } from "@/lib/api/http";
 import { NotFoundError } from "@/lib/permissions/errors";
 import { toPreloadMaterial } from "@/domains/purchase-orders/preload";
-import { isLegacyQuote } from "@/domains/quotes/constants";
 
 export const QUOTE_MATERIAL_INCLUDE = {
   item: { select: { id: true, sku: true, name: true, unitOfMeasure: true } },
@@ -19,7 +18,7 @@ export const QUOTE_MATERIAL_INCLUDE = {
 export function preloadMaterialRow(mat, { includeCost = false } = {}) {
   return toPreloadMaterial(mat, {
     pieces: mat.quoteItem?.quantity,
-    perPiece: !isLegacyQuote(mat.quoteItem?.quote),
+    perPiece: true,
     includeCost,
   });
 }

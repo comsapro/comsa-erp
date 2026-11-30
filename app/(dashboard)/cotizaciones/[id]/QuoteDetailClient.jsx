@@ -27,7 +27,6 @@ import {
   QUOTE_STATUS_LABELS,
   ORDER_TYPE_LABELS,
   quoteCanPrint,
-  isLegacyQuote,
 } from "@/domains/quotes/constants";
 import { api, isAbortError, toQuery } from "@/lib/api/client";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -1010,7 +1009,6 @@ export default function QuoteDetailClient({ quoteId }) {
           captureWithoutHours={Boolean(quote.priceAfterProduction) && isDraft}
           sellerReview={isSellerReview}
           sellerReviewStartedAt={quote.sellerReviewStartedAt}
-          perPiece={!isLegacyQuote(quote)}
         />
       </Modal>
 

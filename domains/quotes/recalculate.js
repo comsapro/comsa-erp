@@ -5,18 +5,15 @@ import {
   persistedQuoteItemTotals,
   lineAmount,
 } from "@/lib/quotes/calculations";
-import { isLegacyQuote } from "@/domains/quotes/constants";
 
 /**
  * Recalcula importes de lineas, totales de items y totales del encabezado.
  * Debe ejecutarse dentro de una transaccion Prisma (`tx`).
  */
 export async function recalculateQuote(tx, quoteId) {
-  const quote = await tx.quote.findUnique({
-    where: { id: quoteId },
-    select: { internalObservations: true },
-  });
-  const perPiece = !isLegacyQuote(quote);
+  // Las lineas de costo siempre son por pieza, incluidas las cotizaciones
+  // importadas del sistema anterior (asi las calculaba ese sistema).
+  const perPiece = true;
   const items = await tx.quoteItem.findMany({
     where: { quoteId },
     include: {
