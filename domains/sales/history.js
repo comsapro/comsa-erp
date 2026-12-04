@@ -8,8 +8,9 @@ import { requireAnyPermission } from "@/lib/permissions/require-permission";
 import { NotFoundError, ValidationError } from "@/lib/permissions/errors";
 import { buildHistory, rankWithShare } from "./history-calc";
 
-const VIEW_PERMISSIONS = ["kpis.view", "sales.view_team"];
-const LINK_PERMISSIONS = ["sales.edit_invoice", "kpis.correct_data"];
+// Solo administradores (permiso sales.view_history).
+const VIEW_PERMISSIONS = ["sales.view_history"];
+const LINK_PERMISSIONS = ["sales.view_history"];
 const KNOWN_SERIES = ["NUM", "F", "L"];
 
 function readFilters(url) {
